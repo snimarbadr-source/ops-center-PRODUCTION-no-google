@@ -1,0 +1,86 @@
+
+
+          <div class="field">
+            <div class="label">النائب — الاسم</div>
+            <input id="deputyName" class="input" placeholder="الاسم" />
+            <div class="label">النائب — الكود</div>
+            <input id="deputyCode" class="input" placeholder="الكود" />
+            <div id="deputyErr" class="err">يجب عليك كتابة الاسم مع كود</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manual Text Import -->
+      <section class="card">
+        <div class="card-title">استيراد يدوي (نص)</div>
+        <textarea id="manualImport" class="input area" rows="6" spellcheck="false"
+          placeholder="الصق النص هنا (كل سطر: الاسم | الكود) أو (الاسم الكود)"></textarea>
+        <div class="row-actions">
+          <button id="manualImportBtn" class="btn violet" type="button">استيراد وتوزيع</button>
+          <button id="manualClearBtn" class="btn ghost" type="button">مسح النص</button>
+        </div>
+        <div class="hint small">بعد الاستيراد، سيتم توزيع السطور تلقائيًا داخل القائمة وتحديث النتيجة النهائية.</div>
+      </section>
+
+      <!-- List -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">القائمة</div>
+          <button id="addRowBtn" class="btn violet" type="button">إضافة سطر جديد</button>
+        </div>
+        <div class="list-head">
+          <div>الحالة</div>
+          <div>الموقع</div>
+          <div>الاسم</div>
+          <div>الكود</div>
+          <div>إجراءات</div>
+        </div>
+        <div id="rows" class="rows"></div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="copyToast" class="toast">تم النسخ</div>
+
+  <!-- Drawer Backdrop + Drawer -->
+  <div id="drawerBackdrop"></div>
+  <aside id="drawer">
+    <div class="drawer-head">
+      <div class="drawer-title">إضافة/تحرير سطر</div>
+      <button id="drawerClose" class="btn icon" type="button">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <label class="drawer-label">الاسم</label>
+      <input id="dName" class="input" placeholder="اسم ثلاثي"/>
+
+      <label class="drawer-label">الكود</label>
+      <input id="dCode" class="input" placeholder="DA5 مثلاً"/>
+
+      <label class="drawer-label">الحالة</label>
+      <select id="dState" class="select">
+        <option>في الميدان</option>
+        <option>مشغول</option>
+        <option>مشغول - تدريب</option>
+        <option>مشغول - اختبار</option>
+        <option>خارج الخدمة</option>
+      </select>
+
+      <label class="drawer-label">الموقع</label>
+      <select id="dLoc" class="select">
+        <option>لوس</option>
+        <option>ساندي</option>
+        <option>بوليتو</option>
+      </select>
+    </div>
+
+    <div class="drawer-foot">
+      <button id="drawerSave" class="btn violet block" type="button">تم</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
